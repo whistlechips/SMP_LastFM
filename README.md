@@ -1,8 +1,16 @@
 # SMP_LastFM
 
+**Current version: 2M**
+
 A Spider Monkey Panel (SMP) for foobar2000 that displays Last.fm user,
 artist, album, and track statistics.
 <img width="1360" height="637" alt="image" src="https://github.com/user-attachments/assets/10090c45-e56f-4e6d-aebc-9fac898a9e20" />
+
+## What's new in 2M
+
+- Added the same searchable, resizable HTML Help dialog as SMP_PlayControl v2.0.59.
+- Preserved the complete existing Last.fm documentation, with a table of contents, section search, selectable text and a native text fallback.
+- Kept `SMP_LastFM.js` and package entry point `main.js` synchronized and updated `package.json` to 2M. No Property, Last.fm request, avatar, chart or playback behavior changes.
 
 ## Features
 
@@ -20,7 +28,7 @@ artist, album, and track statistics.
 - Downloaded avatars scaled proportionally into the fixed 126 x 126 avatar area
 - Categorized Spider Monkey Panel Properties
 - RGBA color Properties
-- Built-in Help / Documentation
+- Embedded, searchable HTML Help / Documentation with a plain-text fallback
 - Context-menu access to panel functions
 
 ## Requirements
@@ -133,6 +141,14 @@ The context menu provides:
 - Panel properties...
 - Configure...
 
+## Help / Documentation
+
+Choose **Help / Documentation** in the right-click menu. Select a topic from Contents, search for a word or property name to filter sections, or select Clear search to restore all topics. The initial window is 900 x 700 and resizable; text can be selected and copied.
+
+SMP 1.6.1 renders embedded HTML using the installed Internet Explorer engine via `utils.ShowHtmlDialog()`. All HTML, CSS, browser JavaScript and documentation are embedded in the script. If opening the dialog throws an error, the original text-style help is displayed. No additional viewer or online service is required. The dialog is modal.
+
+The 2M repository update ZIP contains `SMP_LastFM.js`, matching `main.js`, `package.json`, README and changelog. Extract these files over the existing repository or installed package, keeping its existing images and other assets. It is not a standalone Package Manager import ZIP. Before publishing, test opening, contents navigation, search, copy, resize and close, plus chart scrolling, avatar actions and Last.fm refresh on track change.
+
 ## Project History
 
 SMP_LastFM is an adaptation of the original `foo_silk-lastfm` panel by MB for
@@ -151,8 +167,8 @@ For a simple GitHub update from an existing local repository:
 
 ```text
 git status
-git add SMP_LastFM.js README.md CHANGELOG.md CONTRIBUTING.md LICENSE .gitignore images/
-git commit -m "Release SMP_LastFM 2L"
+git add SMP_LastFM.js main.js package.json README.md CHANGELOG.md CONTRIBUTING.md LICENSE .gitignore images/
+git commit -m "Release SMP_LastFM 2M"
 git push
 ```
 

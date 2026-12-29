@@ -13,7 +13,7 @@
         - foo_silk-lastfm.js Last.fm API code
         - relevant foo_silk.js helpers
 
-    Revision 2L - stable baseline after 2K-v10 avatar scaling fix
+    Revision 2M - embedded searchable HTML Help / Documentation
     ============================================================
 */
 
@@ -63,6 +63,7 @@
            avatar area; layout calculations now use the fixed avatar area rather than
            the source image dimensions.
     2L  Established the stable GitHub baseline after the 2K-v10 avatar scaling fix.
+    2M  Added embedded searchable HTML Help / Documentation with a text fallback.
 */
 
 
@@ -1218,122 +1219,335 @@ function openResource(url) {
 }
 
 const HELP = {
-    about:
-        "SMP_LastFM - Help & Documentation\n\n" +
-        "WHAT IS SMP_LastFM?\n" +
-        "SMP_LastFM is a Spider Monkey Panel for foobar2000 that displays " +
-        "Last.fm account statistics, Top Artist charts, and information " +
-        "about the currently playing track. It reads information from " +
-        "Last.fm; it does not create scrobbles itself.\n\n" +
-
-        "GETTING STARTED\n" +
-        "SMP_LastFM uses two Last.fm account values:\n" +
-        "  - LAST.FM | Username - your Last.fm username.\n" +
-        "  - LAST.FM | API Key - your Last.fm API key.\n" +
-        "Enter these under Panel properties....\n\n" +
-
-        "HOW LAST.FM WORKS\n" +
-        "A scrobble is Last.fm's record that you listened to a track. " +
-        "Last.fm may take some time to process a new scrobble. Therefore " +
-        "a newly played track may not immediately change every Last.fm " +
-        "count shown by the panel.\n\n" +
-        "The panel refreshes its displayed information when a new track " +
-        "starts. Last.fm counts may temporarily differ from the numbers " +
-        "shown on the Last.fm website. This is normal.\n\n" +
-
-        "UNDERSTANDING THE DISPLAY\n" +
-        "USER STATISTICS\n" +
-        "  plays       Your total Last.fm play count.\n" +
-        "  per day     Average plays per day since account registration.\n" +
-        "  per week    Average plays per week since account registration.\n" +
-        "  per month   Average plays per month since account registration.\n\n" +
-
-        "TOP ARTISTS\n" +
-        "Each column is a Last.fm Top Artists chart for one selected period. " +
-        "Artists are ranked by Last.fm play count and the bars show their " +
-        "relative play counts. The chart can contain up to 50 artists.\n\n" +
-        "NOW PLAYING\n" +
-        "The Now Playing section identifies the current artist, album and " +
-        "track. The Last.fm columns show Last.fm information for the current " +
-        "artist, album and track. These values are not your personal total " +
-        "play count.\n\n" +
-
-        "DISPLAY PROPERTIES\n" +
-        "Top Artist Periods\n" +
-        "  Controls how many Top Artist columns are displayed. The first N " +
-        "configured periods are used from left to right.\n\n" +
-        "Top Artists Shown\n" +
-        "  Controls how many ranked artists are visible in each chart at one " +
-        "time. Scrolling reveals additional artists.\n\n" +
-        "Top Artist Period 1-6\n" +
-        "  Selects the Last.fm period for the corresponding chart column:\n\n" +
-        "    7day       Last 7 days\n" +
-        "    1month     Last month\n" +
-        "    3month     Last 3 months\n" +
-        "    6month     Last 6 months\n" +
-        "    12month    Last 12 months\n" +
-        "    overall    Entire Last.fm history\n\n" +
-        "Period 1 is the first/leftmost chart, Period 2 the next chart, and " +
-        "so on.\n" +
-        "Current defaults: 1month, 6month, 12month, overall, 7day, 3month.\n\n" +
-
-        "OTHER PROPERTY CATEGORIES\n" +
-        "LAST.FM\n" +
-        "  Account credentials used to request Last.fm data.\n\n" +
-        "DISPLAY\n" +
-        "  Top Artist periods, number of artists shown, and display choices.\n\n" +
-        "LAYOUT\n" +
-        "  Positions and dimensions used by the panel.\n\n" +
-        "FONTS\n" +
-        "  Font family and font sizes.\n\n" +
-        "IMAGES\n" +
-        "  Image files and image-folder locations used by the panel.\n\n" +
-        "COLORS\n" +
-        "  Colors used by the panel.\n\n" +
-
-        "COLORS - RGBA FORMAT\n" +
-        "Color Properties use R,G,B,A values, each from 0 to 255.\n" +
-        "  R = red\n  G = green\n  B = blue\n  A = alpha/transparency\n\n" +
-        "Example: 255,0,0,255 = opaque red.\n" +
-        "Example: 255,0,0,128 = semi-transparent red.\n\n" +
-
-        "SCROLLING\n" +
-        "Top Artist chart scrolling is always available; there is no " +
-        "scrolling Property to enable. Move the mouse over a chart and use " +
-        "the mouse wheel to move through the ranked artists.\n\n" +
-
-        "CONTEXT MENU\n" +
-        "Help / Documentation - opens this guide.\n" +
-        "Avatar > Download Avatar - downloads the Last.fm profile avatar.\n" +
-        "Avatar > Restore Default Avatar - returns to the default avatar.\n" +
-        "Reload - reloads the SMP script and requests current data again.\n" +
-        "Open component folder - opens the installed component folder.\n" +
-        "Panel properties... - opens the Spider Monkey Panel Properties dialog.\n" +
-        "Configure... - opens the Spider Monkey Panel Configure dialog.\n\n" +
-
-        "TROUBLESHOOTING\n" +
-        "If Last.fm information is missing, check LAST.FM | Username and " +
-        "LAST.FM | API Key. If a newly scrobbled track is not reflected " +
-        "immediately, allow time for Last.fm to process the scrobble.\n\n" +
-
-        "SMP_LastFM is based on the original foo_silk-lastfm panel by MB, " +
-        "adapted for Spider Monkey Panel.",
-
-    interaction:
-        "SMP_LastFM Interaction\n\n" +
-        "Right-click anywhere in the panel to open the Context Menu.\n\n" +
-        "Mouse wheel over a Top Artist chart scrolls through the complete " +
-        "ranked list.\n\n" +
-        "Avatar > Download Avatar downloads the current Last.fm profile image.\n" +
-        "Avatar > Restore Default Avatar returns to the built-in default image.\n\n" +
-        "Last.fm username and API key are stored in SMP panel Properties."
+    title: "SMP_LastFM - Help / Documentation",
+    sections: [
+        {
+            title: "What is SMP_LastFM?",
+            text: [
+                "SMP_LastFM is a Spider Monkey Panel for foobar2000 that displays Last.fm account statistics, Top Artist charts, and information about the currently playing track. It reads information from Last.fm; it does not create scrobbles itself."
+            ].join('\n')
+        },
+        {
+            title: "Getting started",
+            text: [
+                "SMP_LastFM uses two Last.fm account values:",
+                "  - LAST.FM | Username - your Last.fm username.",
+                "  - LAST.FM | API Key - your Last.fm API key.",
+                "Enter these under Panel properties...."
+            ].join('\n')
+        },
+        {
+            title: "How Last.fm works",
+            text: [
+                "A scrobble is Last.fm's record that you listened to a track. Last.fm may take some time to process a new scrobble. Therefore a newly played track may not immediately change every Last.fm count shown by the panel.",
+                "",
+                "The panel refreshes its displayed information when a new track starts. Last.fm counts may temporarily differ from the numbers shown on the Last.fm website. This is normal."
+            ].join('\n')
+        },
+        {
+            title: "Understanding the display",
+            text: [
+                "USER STATISTICS",
+                "  plays       Your total Last.fm play count.",
+                "  per day     Average plays per day since account registration.",
+                "  per week    Average plays per week since account registration.",
+                "  per month   Average plays per month since account registration."
+            ].join('\n')
+        },
+        {
+            title: "Top artists",
+            text: [
+                "Each column is a Last.fm Top Artists chart for one selected period. Artists are ranked by Last.fm play count and the bars show their relative play counts. The chart can contain up to 50 artists."
+            ].join('\n')
+        },
+        {
+            title: "Now Playing",
+            text: [
+                "The Now Playing section identifies the current artist, album and track. The Last.fm columns show Last.fm information for the current artist, album and track. These values are not your personal total play count."
+            ].join('\n')
+        },
+        {
+            title: "Display properties",
+            text: [
+                "Top Artist Periods",
+                "  Controls how many Top Artist columns are displayed. The first N configured periods are used from left to right.",
+                "",
+                "Top Artists Shown",
+                "  Controls how many ranked artists are visible in each chart at one time. Scrolling reveals additional artists.",
+                "",
+                "Top Artist Period 1-6",
+                "  Selects the Last.fm period for the corresponding chart column:",
+                "",
+                "    7day       Last 7 days",
+                "    1month     Last month",
+                "    3month     Last 3 months",
+                "    6month     Last 6 months",
+                "    12month    Last 12 months",
+                "    overall    Entire Last.fm history",
+                "",
+                "Period 1 is the first/leftmost chart, Period 2 the next chart, and so on.",
+                "Current defaults: 1month, 6month, 12month, overall, 7day, 3month."
+            ].join('\n')
+        },
+        {
+            title: "Other property categories",
+            text: [
+                "LAST.FM",
+                "  Account credentials used to request Last.fm data.",
+                "",
+                "DISPLAY",
+                "  Top Artist periods, number of artists shown, and display choices.",
+                "",
+                "LAYOUT",
+                "  Positions and dimensions used by the panel.",
+                "",
+                "FONTS",
+                "  Font family and font sizes.",
+                "",
+                "IMAGES",
+                "  Image files and image-folder locations used by the panel.",
+                "",
+                "COLORS",
+                "  Colors used by the panel."
+            ].join('\n')
+        },
+        {
+            title: "Colors - RGBA format",
+            text: [
+                "Color Properties use R,G,B,A values, each from 0 to 255.",
+                "  R = red",
+                "  G = green",
+                "  B = blue",
+                "  A = alpha/transparency",
+                "",
+                "Example: 255,0,0,255 = opaque red.",
+                "Example: 255,0,0,128 = semi-transparent red."
+            ].join('\n')
+        },
+        {
+            title: "Scrolling",
+            text: [
+                "Top Artist chart scrolling is always available; there is no scrolling Property to enable. Move the mouse over a chart and use the mouse wheel to move through the ranked artists."
+            ].join('\n')
+        },
+        {
+            title: "Context menu",
+            text: [
+                "Help / Documentation - opens this guide.",
+                "Avatar > Download Avatar - downloads the Last.fm profile avatar.",
+                "Avatar > Restore Default Avatar - returns to the default avatar.",
+                "Reload - reloads the SMP script and requests current data again.",
+                "Open component folder - opens the installed component folder.",
+                "Panel properties... - opens the Spider Monkey Panel Properties dialog.",
+                "Configure... - opens the Spider Monkey Panel Configure dialog."
+            ].join('\n')
+        },
+        {
+            title: "Troubleshooting",
+            text: [
+                "If Last.fm information is missing, check LAST.FM | Username and LAST.FM | API Key. If a newly scrobbled track is not reflected immediately, allow time for Last.fm to process the scrobble.",
+                "",
+                "SMP_LastFM is based on the original foo_silk-lastfm panel by MB, adapted for Spider Monkey Panel."
+            ].join('\n')
+        },
+        {
+            title: "Help / Documentation",
+            text: [
+                "Select a topic in Contents to jump to its section. Enter text in Search documentation to filter matching sections; Clear search restores all topics. You can resize the window and select and copy the help text. If the HTML dialog cannot open, the plain-text guide is displayed. No additional help file or browser is needed."
+            ].join('\n')
+        }
+    ],
+    interaction: "SMP_LastFM Interaction\n\nRight-click anywhere in the panel to open the Context Menu.\n\nMouse wheel over a Top Artist chart scrolls through the complete ranked list.\n\nAvatar > Download Avatar downloads the current Last.fm profile image.\nAvatar > Restore Default Avatar returns to the built-in default image.\n\nLast.fm username and API key are stored in SMP panel Properties."
 };
 
+// Escape documentation as text, including literal TF syntax and command URLs.
+// Keep HTML source ASCII-safe where possible, including the Unicode bullet.
+function escapeHelpHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/[^\x00-\x7f]/g, function (ch) {
+            return '&#' + ch.charCodeAt(0) + ';';
+        });
+}
+
+function showTextHelp() {
+    const text = HELP.sections.map(function (section) {
+        return section.title.toUpperCase() + '\n' + section.text;
+    }).join('\n\n');
+    fb.ShowPopupMessage(text, HELP.title);
+}
+
+function buildHelpHtml() {
+    const navigation = HELP.sections.map(function (section, index) {
+        return '<li id="nav-' + index + '"><a href="#section-' + index +
+            '" onclick="return goToSection(' + index + ');">' +
+            escapeHelpHtml(section.title) + '</a></li>';
+    }).join('');
+
+    const content = HELP.sections.map(function (section, index) {
+        const paragraphs = section.text.split('\n').map(function (line) {
+            if (!line)
+                return '<div class="space"></div>';
+            // Render standalone command examples distinctly, without changing
+            // their text or making the commands executable or clickable.
+            const isCommand = /^(?:https?:\/\/|URL(?:ENC)?\||EXE\||CONTEXT\||MENU\||Mp3tag\.exe\s|Example: \$rgb)/i.test(line);
+            return '<div class="' + (isCommand ? 'code' : 'paragraph') + '">' +
+                escapeHelpHtml(line) + '</div>';
+        }).join('');
+
+        return '<div class="help-section" id="section-' + index + '">' +
+            '<h2>' + escapeHelpHtml(section.title) + '</h2>' +
+            '<div class="section-text">' + paragraphs + '</div></div>';
+    }).join('');
+
+    // The dialog runs in the installed Internet Explorer engine, not SMP's
+    // SpiderMonkey engine. Use ordinary CSS and ES5-compatible browser JS.
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="UTF-8">
+<title>${escapeHelpHtml(HELP.title)}</title>
+<style>
+html, body { height: 100%; margin: 0; padding: 0; }
+body { font: 13px/1.55 "Segoe UI", Arial, sans-serif; color: #28313b; background: #fff; }
+#header { position: absolute; top: 0; left: 0; right: 0; height: 58px; padding: 0 18px; background: #26374b; color: #fff; }
+#header h1 { font-size: 19px; font-weight: normal; line-height: 58px; margin: 0; }
+#navigation { position: absolute; top: 58px; bottom: 44px; left: 0; width: 226px; overflow: auto; background: #f3f5f7; border-right: 1px solid #d7dfe6; }
+#navigation h2 { color: #4a5b6b; font-size: 12px; text-transform: uppercase; font-weight: bold; margin: 16px 14px 8px; }
+#navigation ul { list-style: none; margin: 0; padding: 0 8px 16px; }
+#navigation a { display: block; color: #31475c; text-decoration: none; padding: 7px 9px; border: 1px solid transparent; }
+#navigation a:hover, #navigation a:focus { background: #fff; border-color: #c8d5df; text-decoration: underline; }
+#search-tools { margin: 14px; }
+#search-tools label { display: block; color: #4a5b6b; font-size: 12px; font-weight: bold; margin: 0 0 5px; }
+#help-search { display: block; box-sizing: border-box; width: 100%; height: 29px; padding: 4px 6px; margin: 0 0 6px; font: inherit; border: 1px solid #b7c5d0; background: #fff; color: #28313b; }
+button { font: inherit; cursor: pointer; padding: 4px 12px; border: 1px solid #aebbc6; background: #fff; color: #25394c; }
+button:hover, button:focus { background: #e3ebf1; }
+#main { position: absolute; top: 58px; bottom: 44px; left: 227px; right: 0; overflow: auto; padding: 0 22px 24px; }
+.help-section { padding: 14px 0 18px; }
+.help-section h2 { font-size: 18px; font-weight: normal; color: #294a67; margin: 0 0 12px; padding: 0 0 6px; border-bottom: 1px solid #d9e2e9; }
+.paragraph { margin: 0 0 8px; white-space: pre-wrap; word-wrap: break-word; }
+.code { margin: 6px 0 10px; padding: 8px 10px; color: #263c52; background: #f0f4f7; border-left: 3px solid #829cb3; font: 12px/1.5 Consolas, "Courier New", monospace; white-space: pre-wrap; word-wrap: break-word; }
+.space { height: 7px; }
+#no-results { display: none; margin: 24px 0; color: #657585; }
+#footer { position: absolute; bottom: 0; left: 0; right: 0; height: 43px; border-top: 1px solid #d7dfe6; background: #f3f5f7; }
+#status { position: absolute; top: 12px; left: 15px; right: 95px; color: #4a5b6b; font-size: 12px; }
+#close-help { position: absolute; top: 7px; right: 13px; }
+@media screen and (max-width: 660px) {
+    #header h1 { font-size: 16px; }
+    #navigation { width: 180px; }
+    #main { left: 181px; padding-left: 14px; padding-right: 14px; }
+}
+@media screen and (max-width: 430px) {
+    #navigation { width: auto; right: 0; height: 180px; bottom: auto; border-right: 0; border-bottom: 1px solid #d7dfe6; }
+    #main { top: 239px; left: 0; }
+    #header h1 { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div id="header"><h1>${escapeHelpHtml(HELP.title)}</h1></div>
+<div id="navigation">
+    <div id="search-tools" style="display:none">
+        <label for="help-search">Search documentation</label>
+        <input type="text" id="help-search" autocomplete="off">
+        <button type="button" id="clear-search">Clear search</button>
+    </div>
+    <h2>Contents</h2>
+    <ul>${navigation}</ul>
+</div>
+<div id="main">
+    <div id="no-results">No matching sections. Try a different word or clear the search.</div>
+    ${content}
+</div>
+<div id="footer">
+    <span id="status">${HELP.sections.length} sections</span>
+    <button type="button" id="close-help" onclick="window.close();">Close</button>
+</div>
+<script type="text/javascript">
+(function () {
+    var count = ${HELP.sections.length};
+    var search = document.getElementById('help-search');
+    var main = document.getElementById('main');
+    var sections = [];
+    var links = [];
+    var texts = [];
+    var i;
+    function setText(element, value) {
+        if (typeof element.textContent !== 'undefined') {
+            element.textContent = value;
+        } else {
+            element.innerText = value;
+        }
+    }
+    // Cache the original text before hiding sections; IE innerText can differ
+    // for hidden elements. No external libraries or network requests.
+    for (i = 0; i < count; i++) {
+        sections[i] = document.getElementById('section-' + i);
+        links[i] = document.getElementById('nav-' + i);
+        texts[i] = (sections[i].textContent || sections[i].innerText || '').toLowerCase();
+    }
+    function filterSections() {
+        var query = search.value.replace(/^\\s+|\\s+$/g, '').toLowerCase();
+        var matches = 0;
+        var n;
+        for (n = 0; n < count; n++) {
+            var show = !query || texts[n].indexOf(query) !== -1;
+            sections[n].style.display = show ? '' : 'none';
+            links[n].style.display = show ? '' : 'none';
+            if (show) matches++;
+        }
+        document.getElementById('no-results').style.display = matches ? 'none' : 'block';
+        setText(document.getElementById('status'), query ?
+            matches + ' of ' + count + ' sections' : count + ' sections');
+        main.scrollTop = 0;
+    }
+    window.goToSection = function (index) {
+        if (!sections[index]) return true;
+        main.scrollTop = sections[index].offsetTop;
+        return false;
+    };
+    search.onkeyup = filterSections;
+    search.oninput = filterSections;
+    search.onchange = filterSections;
+    document.getElementById('clear-search').onclick = function () {
+        search.value = '';
+        filterSections();
+        search.focus();
+    };
+    document.getElementById('search-tools').style.display = 'block';
+}());
+</script>
+</body>
+</html>`;
+}
+
 function showHelp(kind) {
-    if (kind === "about") {
-        fb.ShowPopupMessage(HELP.about, "About SMP_LastFM");
-    } else {
+    // Preserve the existing short interaction-help entry point.
+    if (kind !== "about") {
         fb.ShowPopupMessage(HELP.interaction, "SMP_LastFM Help");
+        return;
+    }
+
+    try {
+        utils.ShowHtmlDialog(0, buildHelpHtml(), {
+            width: 900,
+            height: 700,
+            center: true,
+            resizable: true,
+            selection: true,
+            context_menu: true,
+            scroll: true
+        });
+    } catch (e) {
+        console.log('SMP_LastFM: HTML help unavailable:', String(e));
+        try {
+            showTextHelp();
+        } catch (fallbackError) {
+            console.log('SMP_LastFM: Text help unavailable:', String(fallbackError));
+        }
     }
 }
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2M - 2026-12-28
+
+- Added embedded HTML Help / Documentation using the SMP_PlayControl v2.0.59 renderer, with resizable window, linked contents, case-insensitive section search, copyable text and plain-text fallback.
+- Converted the existing guide into individually navigable sections without losing its content; preserved the short interaction-help entry point.
+- Synchronized `SMP_LastFM.js` and `main.js`, bumped `package.json` to 2M, and updated the README.
+- No changes to existing Properties, Last.fm API credentials or requests, avatar display, chart scrolling, playback callbacks or context menu commands.
+- Syntax, preserved Help content and mock search/navigation/fallback checks; Windows foobar2000/SMP runtime testing remains pending.
+
 ## 2L - 2026-09-24
 
 - Established the stable GitHub baseline following the 2K-v10 avatar scaling fix.
